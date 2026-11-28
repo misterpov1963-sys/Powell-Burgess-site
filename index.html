@@ -1777,6 +1777,20 @@ This collection will challenge your compromises, comfort your deepest griefs, an
     // Initialize first track on page load
     audioEl.volume = 0.9;
     loadTrack(0, false);
+    // Initialize first track on page load
+audioEl.volume = 0.9;
+loadTrack(0, false);
+
+// Block right-click and dragging on the music section and cover art
+const musicSectionEl = document.getElementById('music');
+if (musicSectionEl) {
+  musicSectionEl.addEventListener('contextmenu', (e) => {
+    e.preventDefault();
+  });
+  musicSectionEl.addEventListener('dragstart', (e) => {
+    e.preventDefault();
+  });
+}
   </script>
 </body>
 </html>

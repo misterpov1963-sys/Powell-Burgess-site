@@ -1607,12 +1607,12 @@ This collection will challenge your compromises, comfort your deepest griefs, an
       },
       {
         title: "The Dream I Never Knew",
-        subtitle: "Kisha, My Heart Belongs to You",
+        subtitle: "Kecia, My Heart Belongs to You",
         file: "The Dream I Never Knew.mp3"
       },
       {
         title: "Full Circle",
-        subtitle: "Tribute to Kisha • Divine Restoration",
+        subtitle: "Tribute to Kecia • Divine Restoration",
         file: "Full Circle.mp3"
       },
       {
@@ -1669,7 +1669,7 @@ This collection will challenge your compromises, comfort your deepest griefs, an
             <span class="track-num">${isPlayingCurrent ? '▶' : (idx + 1)}</span>
             <div class="track-info">
               <div class="track-name">${track.title}</div>
-              <div class="track-desc">${track.subtitle}</div>
+              ${track.subtitle ? `<div class="track-desc">${track.subtitle}</div>` : ''}
             </div>
           </div>
           <span class="track-status">${isPlayingCurrent ? 'Playing' : 'Listen'}</span>
@@ -1683,7 +1683,9 @@ This collection will challenge your compromises, comfort your deepest griefs, an
       const track = albumTracks[currentTrackIndex];
       audioEl.src = encodeURI(track.file);
       document.getElementById('currentTrackTitle').innerText = track.title;
-      document.getElementById('currentTrackDesc').innerText = `Track ${currentTrackIndex + 1} of ${albumTracks.length} • ${track.subtitle}`;
+      document.getElementById('currentTrackDesc').innerText = track.subtitle
+        ? `Track ${currentTrackIndex + 1} of ${albumTracks.length} • ${track.subtitle}`
+        : `Track ${currentTrackIndex + 1} of ${albumTracks.length}`;
       document.getElementById('progressFill').style.width = '0%';
       document.getElementById('currentTime').innerText = '0:00';
       document.getElementById('totalDuration').innerText = '0:00';
